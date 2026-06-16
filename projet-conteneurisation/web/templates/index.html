@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ server_name }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f4; color: #2c3e50; }
+    h1 { border-bottom: 3px solid #2c3e50; padding-bottom: 10px; }
+    table { border-collapse: collapse; width: 60%; background: #fff; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+    th { background: #2c3e50; color: #fff; }
+    .error { color: #c0392b; font-weight: bold; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 4px; background: #2980b9; color: #fff; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>{{ server_name }} <span class="badge">en ligne</span></h1>
+  <p>Cette page est servie par <strong>{{ server_name }}</strong>.</p>
+
+  {% if error %}
+    <p class="error">Erreur de connexion à la base de données : {{ error }}</p>
+  {% else %}
+    <h2>Produits</h2>
+    <table>
+      <tr><th>ID</th><th>Nom</th><th>Prix (€)</th></tr>
+      {% for p in produits %}
+      <tr><td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td></tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+</body>
+</html>

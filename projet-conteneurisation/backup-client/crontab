@@ -1,0 +1,5 @@
+# Sauvegarde automatique toutes les heures, à la minute 0
+0 * * * * /scripts/backup.sh >> /var/log/backup.log 2>&1
+
+# Variante pour les démonstrations / tests : sauvegarde toutes les 5 minutes
+# */5 * * * * /scripts/backup.sh >> /var/log/backup.log 2>&1
